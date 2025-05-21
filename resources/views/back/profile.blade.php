@@ -1,0 +1,216 @@
+@extends('layouts.back')
+@section('content')
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="row">
+                <!-- sidebar -->
+                <div class="col-xl-3 col-lg-3 theiaStickySidebar">
+                    <div class="settings-widget dash-profile">
+                        <div class="settings-menu">
+                            <div class="profile-bg">
+                                <div class="profile-img">
+                                    <a href="instructor-profile.html"><img src="assets/img/user/user-17.jpg"
+                                            alt="Img"></a>
+                                </div>
+                            </div>
+                            <div class="profile-group">
+                                <div class="profile-name text-center">
+                                    <h4><a href="instructor-profile.html">Eugene Andre</a></h4>
+                                    <p>Instructor</p>
+                                    <a href="add-course.html" class="add-course btn-primary">Add New Course</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-widget account-settings">
+                        <div class="settings-menu">
+                            <h3>Dashboard</h3>
+                            <ul>
+                                <li class="nav-item">
+                                    <a href="instructor-dashboard.html" class="nav-link">
+                                        <i class="bx bxs-tachometer"></i>Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item active">
+                                    <a href="instructor-profile.html" class="nav-link">
+                                        <i class="bx bxs-user"></i>My Profile
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-enrolled-course.html" class="nav-link">
+                                        <i class="bx bxs-graduation"></i>Enrolled Courses
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-wishlist.html" class="nav-link">
+                                        <i class="bx bxs-heart"></i>Wishlist
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-reviews.html" class="nav-link">
+                                        <i class="bx bxs-star"></i>Reviews
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-quiz.html" class="nav-link">
+                                        <i class="bx bxs-shapes"></i>My Quiz Attempts
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-orders.html" class="nav-link">
+                                        <i class="bx bxs-cart"></i>Order History
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-qa.html" class="nav-link">
+                                        <i class="bx bxs-bookmark-alt"></i>Question & Answer
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-referral.html" class="nav-link">
+                                        <i class="bx bxs-user-plus"></i>Referrals
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-chat.html" class="nav-link">
+                                        <i class="bx bxs-chat"></i>Messages
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-notifications.html" class="nav-link">
+                                        <i class="bx bxs-bell"></i>Notifications
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-tickets.html" class="nav-link">
+                                        <i class="bx bxs-coupon"></i>Support Tickets
+                                    </a>
+                                </li>
+                            </ul>
+                            <h3>Instructor</h3>
+                            <ul>
+                                <li class="nav-item">
+                                    <a href="instructor-course.html" class="nav-link ">
+                                        <i class="bx bxs-rocket"></i>My Courses
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-announcements.html" class="nav-link">
+                                        <i class="bx bxs-volume-full"></i>Announcements
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-withdraw.html" class="nav-link ">
+                                        <i class="bx bxs-wallet"></i>Withdrawls
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-quiz-attempts.html" class="nav-link">
+                                        <i class="bx bxs-shapes"></i>Quiz Attempts
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-assignment.html" class="nav-link ">
+                                        <i class="bx bxs-file"></i>Assignments
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="instructor-earnings.html" class="nav-link">
+                                        <i class="bx bxs-badge-dollar"></i>Earnings
+                                    </a>
+                                </li>
+                            </ul>
+                            <h3>Account Settings</h3>
+                            <ul>
+                                <li class="nav-item">
+                                    <a href="instructor-settings.html" class="nav-link ">
+                                        <i class="bx bxs-cog"></i>Settings
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="index.html" class="nav-link">
+                                        <i class="bx bxs-log-out"></i>Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Sidebar -->
+
+                <!-- Instructor profile -->
+                <div class="col-xl-9 col-lg-9">
+
+                    <div class="settings-widget card-details mb-0">
+                        <div class="settings-menu p-0">
+                            <div class="profile-heading">
+                                <h3>My Profile</h3>
+                            </div>
+                            <div class="checkout-form personal-address">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="contact-info">
+                                            <h6>First Name</h6>
+                                            <p>Eugene</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="contact-info">
+                                            <h6>Last Name</h6>
+                                            <p>Andre</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="contact-info">
+                                            <h6>Registerion Date</h6>
+                                            <p>January 16, 2024, 11:15 AM</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="contact-info">
+                                            <h6>User Name</h6>
+                                            <p>instructordemo</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="contact-info">
+                                            <h6>Email</h6>
+                                            <p><a href="https://dreamslms.dreamstechnologies.com/cdn-cgi/l/email-protection"
+                                                    class="__cf_email__"
+                                                    data-cfemail="4821263b3c3a3d2b3c273a2c2d2527082d30292538242d662b2725">[email&#160;protected]</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="contact-info">
+                                            <h6>Phone Number</h6>
+                                            <p>89104-71829</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <div class="contact-info mb-0">
+                                            <h6>Bio</h6>
+                                            <p> Very well thought out and articulate communication. Clear milestones,
+                                                deadlines and fast work. Patience. Infinite patience. No shortcuts. Even if
+                                                the client is being careless. Some quick example text to build on the card
+                                                title and bulk the card's content Moltin gives you platform. As a highly
+                                                skilled and successfull product development and design specialist with more
+                                                than 4 Years of My experience lies in successfully conceptualizing,
+                                                designing, and modifying consumer products specific to interior design and
+                                                home furnishings.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /Instructor profile -->
+
+            </div>
+        </div>
+    </div>
+    <!-- /Page Content -->
+@endsection
