@@ -2,22 +2,22 @@
 
 namespace Database\Factories;
 
+use App\Models\Enrollment;
+use App\Models\Course;
+use App\Models\Learner;
+use App\StatusEnum;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Enrollment>
- */
 class EnrollmentFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Enrollment::class;
+
     public function definition(): array
     {
         return [
-            //
+            'course_id' => Course::factory(),
+            'learner_id' => Learner::factory(),
+            'status' => fake()->randomElement(StatusEnum::cases()),
         ];
     }
 }

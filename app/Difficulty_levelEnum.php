@@ -2,14 +2,24 @@
 
 namespace App;
 
-enum Difficulty_levelEnum: string
+class Difficulty_levelEnum
 {
-    case Beginner = 'beginnner';
-    case Intermediate = 'intermediate';
-    case Advanced = 'advanced';
+    public const BEGINNER = 'beginner';
+    public const INTERMEDIATE = 'intermediate';
+    public const ADVANCED = 'advanced';
 
-    public function label(): string
+    public static function cases(): array
     {
-        return __('enums.status.' . $this->value);
+        return [
+            self::BEGINNER => 'Débutant',
+            self::INTERMEDIATE => 'Intermédiaire',
+            self::ADVANCED => 'Avancé'
+        ];
+    }
+
+    public static function getLabel($value): string
+    {
+        $cases = self::cases();
+        return array_key_exists($value, $cases) ? $cases[$value] : $value;
     }
 }

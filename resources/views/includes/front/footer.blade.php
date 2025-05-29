@@ -9,11 +9,10 @@
                     <!-- Footer Widget -->
                     <div class="footer-widget footer-about">
                         <div class="footer-logo">
-                            <img src="assets/img/logo.svg" alt="logo">
+                            <img src="{{ asset('assets/img/logo.svg') }}" alt="logo">
                         </div>
                         <div class="footer-about-content">
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut consequat mauris
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut consequat mauris</p>
+                            <p>Notre plateforme d'apprentissage en ligne vous permet de développer vos compétences à votre rythme, avec des recommandations personnalisées basées sur vos intérêts et votre parcours.</p>
                         </div>
                     </div>
                     <!-- /Footer Widget -->
@@ -24,13 +23,13 @@
 
                     <!-- Footer Widget -->
                     <div class="footer-widget footer-menu">
-                        <h2 class="footer-title">For Instructor</h2>
+                        <h2 class="footer-title">Pour les Formateurs</h2>
                         <ul>
-                            <li><a href="instructor-profile.html">Profile</a></li>
-                            <li><a href="login.html">Login</a></li>
-                            <li><a href="register.html">Register</a></li>
-                            <li><a href="instructor-list.html">Instructor</a></li>
-                            <li><a href="instructor-dashboard.html"> Dashboard</a></li>
+                            <li><a href="{{ route('login') }}">Connexion</a></li>
+                            <li><a href="{{ route('register') }}">Inscription</a></li>
+                            <li><a href="{{ route('courses.create') }}">Créer un cours</a></li>
+                            <li><a href="{{ route('instructor.dashboard') }}">Tableau de bord</a></li>
+                            {{-- <li><a href="{{ route('instructor.analytics') }}">Statistiques</a></li> --}}
                         </ul>
                     </div>
                     <!-- /Footer Widget -->
@@ -41,13 +40,13 @@
 
                     <!-- Footer Widget -->
                     <div class="footer-widget footer-menu">
-                        <h2 class="footer-title">For Student</h2>
+                        <h2 class="footer-title">Pour les Apprenants</h2>
                         <ul>
-                            <li><a href="student-profile.html">Profile</a></li>
-                            <li><a href="login.html">Login</a></li>
-                            <li><a href="register.html">Register</a></li>
-                            <li><a href="students-list.html">Student</a></li>
-                            <li><a href="student-dashboard.html"> Dashboard</a></li>
+                            <li><a href="{{ route('login') }}">Connexion</a></li>
+                            <li><a href="{{ route('register') }}">Inscription</a></li>
+                            <li><a href="{{ route('courses.index') }}">Catalogue de cours</a></li>
+                            <li><a href="{{ route('recommendations.index') }}">Recommandations</a></li>
+                            <li><a href="{{ route('learner.favorites') }}">Mes favoris</a></li>
                         </ul>
                     </div>
                     <!-- /Footer Widget -->
@@ -58,27 +57,26 @@
 
                     <!-- Footer Widget -->
                     <div class="footer-widget footer-contact">
-                        <h2 class="footer-title">News letter</h2>
+                        <h2 class="footer-title">Newsletter</h2>
                         <div class="news-letter">
-                            <form>
-                                <input type="text" class="form-control" placeholder="Enter your email address"
-                                    name="email">
-                            </form>
+                            {{-- <form action="{{ route('newsletter.subscribe') }}" method="POST">
+                                @csrf
+                                <input type="email" class="form-control" placeholder="Entrez votre adresse email" name="email" required>
+                                <button type="submit" class="btn btn-primary mt-2">S'abonner</button>
+                            </form> --}}
                         </div>
-                        <div class="footer-contact-info">
+                        <div class="footer-contact-info mt-4">
                             <div class="footer-address">
-                                <img src="assets/img/icon/icon-20.svg" alt="Img" class="img-fluid">
-                                <p> 3556 Beech Street, San Francisco,<br> California, CA 94108 </p>
+                                <img src="{{ asset('assets/img/icon/icon-20.svg') }}" alt="Adresse" class="img-fluid">
+                                <p>123 Avenue de l'Éducation<br> Paris, France 75001</p>
                             </div>
                             <p>
-                                <img src="assets/img/icon/icon-19.svg" alt="Img" class="img-fluid">
-                                <a href="https://dreamslms.dreamstechnologies.com/cdn-cgi/l/email-protection"
-                                    class="__cf_email__"
-                                    data-cfemail="4d293f282c203e21203e0d28352c203d2128632e2220">[email&#160;protected]</a>
+                                <img src="{{ asset('assets/img/icon/icon-19.svg') }}" alt="Email" class="img-fluid">
+                                <a href="mailto:contact@plateforme-elearning.com">contact@plateforme-elearning.com</a>
                             </p>
                             <p class="mb-0">
-                                <img src="assets/img/icon/icon-21.svg" alt="Img" class="img-fluid">
-                                +19 123-456-7890
+                                <img src="{{ asset('assets/img/icon/icon-21.svg') }}" alt="Téléphone" class="img-fluid">
+                                +33 1 23 45 67 89
                             </p>
                         </div>
                     </div>
@@ -101,14 +99,15 @@
                     <div class="col-md-6">
                         <div class="privacy-policy">
                             <ul>
-                                <li><a href="term-condition.html">Terms</a></li>
-                                <li><a href="privacy-policy.html">Privacy</a></li>
+                                {{-- <li><a href="{{ route('terms') }}">Conditions d'utilisation</a></li>
+                                <li><a href="{{ route('privacy') }}">Politique de confidentialité</a></li>
+                                <li><a href="{{ route('cookies') }}">Cookies</a></li> --}}
                             </ul>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="copyright-text">
-                            <p class="mb-0">&copy; 2024 DreamsLMS. All rights reserved.</p>
+                            <p class="mb-0">&copy; {{ date('Y') }} Plateforme E-Learning. Tous droits réservés.</p>
                         </div>
                     </div>
                 </div>
@@ -120,3 +119,4 @@
     <!-- /Footer Bottom -->
 
 </footer>
+

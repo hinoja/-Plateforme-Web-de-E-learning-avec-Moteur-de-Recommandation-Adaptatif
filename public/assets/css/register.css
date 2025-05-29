@@ -1,0 +1,178 @@
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 0;
+    background-color: #f5f5f5;
+}
+
+.loginbox {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.login-auth {
+    padding: 40px;
+}
+
+.login-auth h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.account-subtitle {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-control {
+    height: 45px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #7B1FA2;
+    box-shadow: 0 0 0 0.2rem rgba(123, 31, 162, 0.25);
+}
+
+textarea.form-control {
+    height: auto;
+}
+
+.btn-primary {
+    background-color: #7B1FA2;
+    border-color: #7B1FA2;
+    height: 45px;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background-color: #6A1B9A;
+    border-color: #6A1B9A;
+}
+
+.invalid-feedback {
+    font-size: 12px;
+    color: #dc3545;
+    margin-top: 5px;
+}
+
+.form-check-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.text-danger {
+    color: #dc3545;
+}
+
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+/* Styles spécifiques pour la sélection du rôle */
+.role-option {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.role-box {
+    display: block;
+    padding: 25px;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.role-box:hover {
+    border-color: #7B1FA2;
+    background-color: #f8f0fc;
+}
+
+.role-box i {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.role-box span {
+    display: block;
+    font-weight: 500;
+    font-size: 16px;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.role-option input[type="radio"] {
+    display: none;
+}
+
+.role-option input[type="radio"]:checked + .role-box {
+    border-color: #7B1FA2;
+    background-color: #f8f0fc;
+}
+
+.role-option input[type="radio"]:checked + .role-box i,
+.role-option input[type="radio"]:checked + .role-box span {
+    color: #7B1FA2;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .login-auth {
+        padding: 20px;
+    }
+
+    .login-auth h1 {
+        font-size: 24px;
+    }
+
+    .role-box {
+        padding: 15px;
+    }
+
+    .role-box i {
+        font-size: 24px;
+    }
+
+    .role-box span {
+        font-size: 14px;
+    }
+}

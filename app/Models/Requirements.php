@@ -10,11 +10,11 @@ class Requirements extends Model
 {
     /** @use HasFactory<\Database\Factories\RequirementsFactory> */
     use HasFactory;
-    protected $fillable = ['name'];
+    protected $fillable = ['name','course_id'];
 
 
     public function courses()
     {
-        return $this->belongsToMany(Course::class);
+        return $this->belongsTo(Course::class);
     }
 }

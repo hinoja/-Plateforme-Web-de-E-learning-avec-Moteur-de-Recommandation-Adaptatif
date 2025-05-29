@@ -12,8 +12,12 @@ class Category extends Model
 {
     /** @use HasFactory<\Database\Factories\CategoryFactory> */
     use HasFactory;
-    protected $fillable = ['name', 'slug', 'description'];
+    protected $fillable = ['name', 'slug', 'description','image'];
 
+     public function getImageAttribute($image)
+    {
+        return $image ? asset('storage/' . $image) : asset('assets/img/category/category-0.' . rand(1, 9) . '.jpg');
+    }
     public function getRouteKeyName()
     {
         return 'slug';

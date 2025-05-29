@@ -4,9 +4,9 @@ namespace App;
 
 enum StatusEnum: string
 {
-    case InProgress = 'in_progress';
-    case Pending = 'pending';
-    case Completed = 'completed';
+    case IN_PROGRESS = 'in_progress';
+    case COMPLETED = 'completed';
+    case ABANDONED = 'abandoned';
 
     public function label(): string
     {

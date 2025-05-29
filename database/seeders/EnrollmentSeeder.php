@@ -15,3 +15,4 @@ class EnrollmentSeeder extends Seeder
         //
     }
 }
+

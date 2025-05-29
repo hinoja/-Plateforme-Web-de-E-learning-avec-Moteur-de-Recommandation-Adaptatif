@@ -1,3 +1,7 @@
+@php
+    $currentUri = Route::current()->uri;
+@endphp
+
 <header class="header header-page">
     <div class="header-fixed">
         <nav class="navbar navbar-expand-lg header-nav scroll-sticky">
@@ -10,14 +14,14 @@
                             <span></span>
                         </span>
                     </a>
-                    <a href="index.html" class="navbar-brand logo">
-                        <img src="assets/img/logo.svg" class="img-fluid" alt="Logo">
+                    <a href="/" class="navbar-brand logo">
+                        <img src="{{ asset('assets/img/logo.svg') }}" class="img-fluid" alt="Logo">
                     </a>
                 </div>
                 <div class="main-menu-wrapper">
                     <div class="menu-header">
-                        <a href="index.html" class="menu-logo">
-                            <img src="assets/img/logo.svg" class="img-fluid" alt="Logo">
+                        <a href="/" class="menu-logo">
+                            <img src="{{ asset('assets/img/logo.svg') }}" class="img-fluid" alt="Logo">
                         </a>
                         <a id="menu_close" class="menu-close" href="javascript:void(0);">
                             <i class="fas fa-times"></i>
@@ -27,7 +31,7 @@
                         <li class="has-submenu">
                             <a href="#">Home <i class="fas fa-chevron-down"></i></a>
                             <ul class="submenu">
-                                <li><a href="index.html">Home</a></li>
+                                <li><a href="/">Home</a></li>
                                 <li><a href="index-two.html">Home Two</a></li>
                                 <li><a href="index-three.html">Home Three</a></li>
                                 <li><a href="index-four.html">Home Four</a></li>
@@ -43,9 +47,20 @@
                                         <li><a href="instructor-grid.html">Grid</a></li>
                                     </ul>
                                 </li>
-                                <li><a href="instructor-dashboard.html">Dashboard</a></li>
-                                <li><a href="instructor-profile.html">My Profile</a></li>
-                                <li class="active"><a href="instructor-course.html">My Course</a></li>
+                                @php
+                                    $currentUri = Route::current()->uri;
+                                @endphp
+                                <li class="@if (Str::contains($currentUri, 'profile')) active @endif">
+                                    <a href="{{ route('profile.edit') }}">
+                                        <span>My Profile</span></a>
+                                </li>
+
+                                {{-- <li class="active"><a href="instructor-dashboard.html">Dashboard</a></li> --}}
+                                <li class="@if (Str::contains($currentUri, 'profile')) active @endif">
+                                    <a href="{{ route('profile.edit') }}">
+                                        <span>My Profile</span></a>
+                                </li>
+                                <li><a href="instructor-course.html">My Course</a></li>
                                 <li><a href="instructor-wishlist.html">Wishlist</a></li>
                                 <li><a href="instructor-reviews.html">Reviews</a></li>
                                 <li><a href="instructor-quiz.html">My Quiz Attempts</a></li>
@@ -59,6 +74,17 @@
                             </ul>
                         </li>
                         <li class="has-submenu">
+                            <a href="#">Apprenant <i class="fas fa-chevron-down"></i></a>
+                            <ul class="submenu first-submenu">
+                                <li><a href="{{ route('learner.dashboard') }}">Tableau de bord</a></li>
+                                <li><a href="{{ route('profile.show') }}">Mon Profil</a></li>
+                                <li><a href="{{ route('learner.courses') }}">Mes Cours</a></li>
+                                <li><a href="{{ route('recommendations.index') }}">Recommandations</a></li>
+                                <li><a href="{{ route('learner.favorites') }}">Favoris</a></li>
+                                <li><a href="{{ route('profile.edit') }}">Paramètres</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
                             <a href="#">Student <i class="fas fa-chevron-down"></i></a>
                             <ul class="submenu first-submenu">
                                 <li class="has-submenu ">
@@ -68,9 +94,16 @@
                                         <li><a href="students-grid.html">Grid</a></li>
                                     </ul>
                                 </li>
+
+
+
+
+
+
                                 <li><a href="student-dashboard.html">Student Dashboard</a></li>
-                                <li><a href="student-profile.html">My Profile</a></li>
+                                {{-- <li><a href="student-profile.html">My Profile</a></li> --}}
                                 <li><a href="student-courses.html">Enrolled Courses</a></li>
+
                                 <li><a href="student-wishlist.html">Wishlist</a></li>
                                 <li><a href="student-reviews.html">Reviews</a></li>
                                 <li><a href="student-quiz.html">My Quiz Attempts</a></li>
@@ -132,7 +165,8 @@
                     </ul>
                 </div>
                 <ul class="nav header-navbar-rht">
-                    <li class="nav-item">
+
+                    <li class="nav-item user-nav">
                         <div>
                             <a href="javascript:void(0);" id="dark-mode-toggle" class="dark-mode-toggle  ">
                                 <i class="fa-solid fa-moon"></i>
@@ -145,29 +179,49 @@
                     <li class="nav-item user-nav">
                         <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">
                             <span class="user-img">
-                                <img src="assets/img/user/user-17.jpg" alt="Img">
+                                <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name }}" class="avatar-img rounded-circle">
+ 
                                 <span class="status online"></span>
                             </span>
                         </a>
-                        <div class="users dropdown-menu dropdown-menu-right"
-                            data-popper-placement="bottom-end">
+                        <div class="users dropdown-menu dropdown-menu-right" data-popper-placement="bottom-end">
                             <div class="user-header">
                                 <div class="avatar avatar-sm">
-                                    <img src="assets/img/user/user-17.jpg" alt="User Image"
-                                        class="avatar-img rounded-circle">
+                                    {{-- <img src="{{ asset('assets/img/user/user-17.jpg') }}" alt="User Image"
+                                        class="avatar-img rounded-circle"> --}}
+                                    <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name }}" class="avatar-img rounded-circle">
+
                                 </div>
                                 <div class="user-text">
-                                    <h6>Eugene Andre</h6>
-                                    <p class="text-muted mb-0">Instructor</p>
+                                    <h6>{{ Auth::user()->first_name }}</h6>
+                                    <p class="text-muted mb-0">
+                                        @if (Auth::user()->userable_type == 'App\Models\Learner')
+                                            Apprenant
+                                        @elseif(Auth::user()->userable_type == 'App\Models\Instructor')
+                                            Instructeur
+                                        @else
+                                            <!-- admin -->
+                                        @endif
+                                    </p>
                                 </div>
                             </div>
-                            <a class="dropdown-item" href="instructor-dashboard.html"><i
-                                    class="feather-home me-1"></i> Dashboard</a>
-                            <a class="dropdown-item" href="instructor-settings.html"><i
-                                    class="feather-star me-1"></i> Edit Profile</a>
+                            <a class="dropdown-item" href="/"><i class="feather-home me-1"></i>
+                              Retour à l'accueil</a>
+                            <a class="dropdown-item" href={{ route('profile.edit') }}><i
+                                    class="feather-star me-1"></i> Modifier le  Profile</a>
 
-                            <a class="dropdown-item" href="index.html"><i class="feather-log-out me-1"></i>
-                                Logout</a>
+
+                            {{-- //logout --}}
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                style="display: none;">
+                                @csrf
+                            </form>
+                            <a class="dropdown-item" href="#"
+                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                <i class="feather-log-out me-1"></i> @lang('Logout')
+                            </a>
+
+
                         </div>
                     </li>
                 </ul>
@@ -175,3 +229,4 @@
         </nav>
     </div>
 </header>
+

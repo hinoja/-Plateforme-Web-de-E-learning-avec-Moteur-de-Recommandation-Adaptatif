@@ -11,7 +11,7 @@
     <title>Dreams LMS</title>
 
     <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon.svg') }}">
 
     <!-- Theme Settings Js -->
     <script src="{{ asset('assets/js/theme-script.js') }}" type="ae67a6128459ff3637240cf7-text/javascript"></script>
@@ -32,10 +32,13 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    @stack('css')
+    @livewireStyles()
 
 </head>
 
 <body>
+    @stack('styles')
 
     <!-- Main Wrapper -->
     <div class="main-wrapper">
@@ -49,7 +52,17 @@
         <!-- /Breadcrumb -->
 
         <!-- Course  content -->
-        @yield('content')
+        <div class="main-content">
+            <!-- Notifications -->
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        @include('includes.front.notifications')
+                    </div>
+                </div>
+            </div>
+            @yield('content')
+        </div>
 
         <!-- /Course -->
 
@@ -84,7 +97,10 @@
         integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
         data-cf-beacon='{"rayId":"90c39cbf6c67eef7","version":"2025.1.0","serverTiming":{"name":{"cfExtPri":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"3ca157e612a14eccbb30cf6db6691c29","b":1}'
         crossorigin="anonymous"></script>
-        
+
+    @livewireScripts()
+    @stack('js')
+
 </body>
 
 
